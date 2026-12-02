@@ -338,12 +338,12 @@ try:
                 party_state = priv_presence["partyPresenceData"]["partyState"]
             
             if (
-                priv_presence["provisioningFlow"] == "CustomGame"
+                priv_presence.get("provisioningFlow") == "CustomGame"
                 or party_state == "CUSTOM_GAME_SETUP"
             ):
                 gamemode = "Custom Game"
             else:
-                gamemode = gamemodes.get(priv_presence["queueId"])
+                gamemode = gamemodes.get(priv_presence.get("queueId"))
 
             heartbeat_data = {
                 "time": int(time.time()),
